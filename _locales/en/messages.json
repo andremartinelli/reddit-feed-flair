@@ -1,4 +1,15 @@
 {
   "extName": { "message": "Feed Flair for Reddit" },
-  "extDescription": { "message": "Shows post flair on Reddit's Home, Popular, All and custom feeds, with the original emojis and colors." }
+  "extDescription": { "message": "Shows post flair on Reddit's Home, Popular, All and custom feeds, with the original emojis and colors." },
+  "hideFlair": { "message": "Hide \"$1\" posts in $2" },
+  "hiddenToast": { "message": "Hidden: \"$1\" in $2" },
+  "undo": { "message": "Undo" },
+  "editMode": { "message": "Edit filters" },
+  "editModeHint": { "message": "Shows a ✕ next to each flair on Reddit. Click it to hide the posts with that flair in that subreddit." },
+  "filtersTitle": { "message": "Hidden flairs" },
+  "noFilters": { "message": "No hidden flairs yet." },
+  "subredditPlaceholder": { "message": "r/subreddit" },
+  "flairPlaceholder": { "message": "Flair" },
+  "add": { "message": "Add" },
+  "remove": { "message": "Show \"$1\" in $2 again" }
 }

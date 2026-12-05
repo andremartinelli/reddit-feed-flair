@@ -1,12 +1,12 @@
 # Instructions for Claude Code
 
 Feed Flair for Reddit: a Manifest V3 browser extension with no dependencies
-(`content.js`, `style.css`, `manifest.json`, `_locales/`). See `README.md`.
+(`content.js`, `filters.js`, `popup.*`, `style.css`, `manifest.json`, `_locales/`). See `README.md`.
 
 ## Checks (same as CI, run before every commit)
 
 ```sh
-node --check content.js
+for f in *.js; do node --check "$f"; done
 for f in manifest.json _locales/*/messages.json; do jq empty "$f"; done
 ./build.sh   # writes dist/feed-flair-for-reddit-<version>.zip (git-ignored)
 ```

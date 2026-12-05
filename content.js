@@ -1,6 +1,7 @@
 // Feed Flair for Reddit
 // Shows post flair in the lists where new Reddit hides it
 // (Home, Popular, All, custom feeds). Where Reddit already shows it, does nothing.
+// Also hides posts whose flair the user filtered out in that subreddit (see filters.js).
 (() => {
   'use strict';
 
@@ -20,6 +21,8 @@
   let running = false;
   let timer = null;
   let saveTimer = null;
+  let filters = {};           // see filters.js
+  let toastTimer = null;
 
   // ---------- persist across reloads ----------
 
@@ -76,6 +79,7 @@
     if (/\/comments\//.test(location.pathname)) return;
 
     for (const post of document.querySelectorAll('shreddit-post')) {
+      applyFilter(post);
       if (post.querySelector('.rff-flair') || hasNativeFlair(post)) continue;
 
       const name = fullnameOf(post);
@@ -83,7 +87,10 @@
 
       if (cache.has(name)) {
         const flair = cache.get(name);
-        if (flair) render(post, flair);
+        if (flair) {
+          render(post, flair);
+          applyFilter(post);
+        }
         continue;
       }
       links.set(name, post.getAttribute('permalink'));
@@ -215,9 +222,107 @@
         badge.append(span);
       }
     }
-    badge.title = badge.textContent.trim();
+    badge.title = labelOf(badge);
     target.append(badge);
   }
+
+  // ---------- filter ----------
+
+  // Flair text, or the emojis' names for an emoji-only flair.
+  function labelOf(el) {
+    return (
+      el.textContent.trim() ||
+      [...el.querySelectorAll('img')].map((i) => i.alt).filter(Boolean).join(' ')
+    );
+  }
+
+  function subOf(post) {
+    const name =
+      post.getAttribute('subreddit-prefixed-name') ||
+      (post.getAttribute('permalink') || '').match(/^\/r\/[^/]+/)?.[0] ||
+      '';
+    return name ? rffFilters.sub(name) : '';
+  }
+
+  // Our badge, or the flair Reddit draws itself (only when it has content).
+  function flairElOf(post) {
+    return (
+      post.querySelector('.rff-flair') ||
+      (hasNativeFlair(post) ? post.querySelector('shreddit-post-flair') : null)
+    );
+  }
+
+  function applyFilter(post) {
+    // Never hide the post on its own page.
+    if (/\/comments\//.test(location.pathname)) return;
+    const el = flairElOf(post);
+    const sub = subOf(post);
+    const label = el ? labelOf(el) : '';
+    if (!el || !sub || !label) return;
+    // shortcut: the <hr> Reddit puts between posts stays, so a hidden post leaves a thin line.
+    (post.closest('article') || post).classList.toggle(
+      'rff-hidden',
+      rffFilters.has(filters, sub, label),
+    );
+    if (el.nextElementSibling?.classList.contains('rff-x')) return;
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'rff-x';
+    x.title = x.ariaLabel = msg('hideFlair', [label, `r/${sub}`]);
+    x.addEventListener('click', (e) => {
+      // The flair sits inside the post's link: don't open the post.
+      e.preventDefault();
+      e.stopPropagation();
+      hideFlair(sub, label);
+    });
+    el.after(x);
+  }
+
+  async function hideFlair(sub, label) {
+    try {
+      await rffFilters.set(sub, label, true);
+    } catch (err) {
+      console.warn(`${TAG} could not save the filter.`, err);
+      return;
+    }
+    toast(msg('hiddenToast', [label, `r/${sub}`]), () => rffFilters.set(sub, label, false));
+  }
+
+  function toast(text, undo) {
+    document.getElementById('rff-toast')?.remove();
+    clearTimeout(toastTimer);
+    const el = document.createElement('div');
+    el.id = 'rff-toast';
+    el.setAttribute('role', 'status');
+    const span = document.createElement('span');
+    span.textContent = text;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = msg('undo');
+    btn.addEventListener('click', () => {
+      el.remove();
+      undo().catch((err) => console.warn(`${TAG} could not undo.`, err));
+    });
+    el.append(span, btn);
+    document.body.append(el);
+    toastTimer = setTimeout(() => el.remove(), 5000);
+  }
+
+  function msg(name, subs) {
+    return chrome.i18n.getMessage(name, subs);
+  }
+
+  // Popup changes (filters, edit mode) and clicks in other tabs apply right away.
+  function applySettings(s) {
+    filters = s.filters;
+    document.documentElement.classList.toggle('rff-editing', s.editing);
+    for (const post of document.querySelectorAll('shreddit-post')) applyFilter(post);
+  }
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !(rffFilters.KEY in changes || rffFilters.EDIT_KEY in changes)) return;
+    rffFilters.load().then(applySettings);
+  });
 
   // ---------- diagnostics ----------
 
@@ -254,7 +359,11 @@
     }, 200);
   }).observe(document.documentElement, { childList: true, subtree: true });
 
-  loadCache().then(() => {
+  const settings = rffFilters
+    .load()
+    .then(applySettings)
+    .catch((err) => console.warn(`${TAG} could not read the filters.`, err));
+  Promise.all([loadCache(), settings]).then(() => {
     ready = true;
     scan();
   });

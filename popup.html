@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <label class="switch">
+    <input type="checkbox" id="edit">
+    <span data-i18n="editMode"></span>
+  </label>
+  <p class="hint" data-i18n="editModeHint"></p>
+
+  <h1 data-i18n="filtersTitle"></h1>
+  <form id="add">
+    <input id="sub" required data-i18n-placeholder="subredditPlaceholder">
+    <input id="flair" required data-i18n-placeholder="flairPlaceholder">
+    <button type="submit" data-i18n="add"></button>
+  </form>
+  <p id="empty" class="hint" data-i18n="noFilters"></p>
+  <ul id="list"></ul>
+
+  <script src="filters.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -39,6 +39,16 @@ O Firefox remove a extensão temporária quando fecha, então carregue de novo d
 
 Não deixe a versão da loja instalada no mesmo navegador: as duas rodariam juntas, cada post seria buscado duas vezes e a versão da loja pode desenhar a etiqueta antes da sua.
 
+## Esconder as flairs que você não quer
+
+Esconda os posts com uma flair num subreddit. Esconder "Promoção" em r/A não esconde os posts "Promoção" de r/B.
+
+1. Clique no ícone da extensão na barra do navegador e ligue **Editar filtros**.
+2. No Reddit, aparece um ✕ ao lado de cada flair. Clique nele: os posts com essa flair naquele subreddit somem, em todos os feeds e na página do próprio subreddit. Um aviso com **Desfazer** fica 5 segundos na tela.
+3. Desligue **Editar filtros** para esconder o ✕ de novo. Os filtros continuam valendo.
+
+O mesmo popup lista as flairs escondidas por subreddit: tire uma pelo ✕ dela, ou acrescente uma digitando o subreddit e a flair. Flair e subreddit valem com maiúsculas ou minúsculas. Os filtros ficam no armazenamento local da extensão, só neste navegador.
+
 ## Como funciona
 
 - No feed principal o Reddit põe um `<shreddit-post-flair>` vazio em todo post. A extensão só considera que o Reddit já mostra a flair quando esse elemento tem texto ou emoji.
@@ -51,7 +61,7 @@ Não deixe a versão da loja instalada no mesmo navegador: as duas rodariam junt
 ## Privacidade
 
 - Não usa servidor externo. Os únicos pedidos vão para www.reddit.com, com a sua sessão, como a própria página faz.
-- Permissões: rodar em www.reddit.com e `storage` (o cache acima).
+- Permissões: rodar em www.reddit.com e `storage` (o cache acima e os filtros de flair).
 
 Testado em 23/11/2026: as buscas em lote (`/api/info.json` e `/by_id/...json`) respondem 403 para o navegador, por isso a busca é post por post.
 
@@ -63,7 +73,9 @@ Os pontos que dependem do HTML do Reddit:
 
 - `shreddit-post` e os atributos `id` e `permalink` do post;
 - `[id*='credit-bar']`, a linha onde a etiqueta entra;
-- `shreddit-post-flair`, a flair que o próprio Reddit desenha.
+- `shreddit-post-flair`, a flair que o próprio Reddit desenha;
+- o atributo `subreddit-prefixed-name` do post (ou o `permalink`), para o filtro de flair;
+- `article`, o contêiner do post, que o filtro esconde.
 
 Erros aparecem no console da página com o prefixo `[Feed Flair for Reddit]`.
 

@@ -1,4 +1,15 @@
 {
   "extName": { "message": "Feed Flair for Reddit" },
-  "extDescription": { "message": "Mostra a flair dos posts nos feeds Home, Popular, All e personalizados do Reddit, com os emojis e as cores originais." }
+  "extDescription": { "message": "Mostra a flair dos posts nos feeds Home, Popular, All e personalizados do Reddit, com os emojis e as cores originais." },
+  "hideFlair": { "message": "Esconder posts \"$1\" em $2" },
+  "hiddenToast": { "message": "Escondido: \"$1\" em $2" },
+  "undo": { "message": "Desfazer" },
+  "editMode": { "message": "Editar filtros" },
+  "editModeHint": { "message": "Mostra um ✕ ao lado de cada flair no Reddit. Clique nele para esconder os posts com essa flair naquele subreddit." },
+  "filtersTitle": { "message": "Flairs escondidas" },
+  "noFilters": { "message": "Nenhuma flair escondida ainda." },
+  "subredditPlaceholder": { "message": "r/subreddit" },
+  "flairPlaceholder": { "message": "Flair" },
+  "add": { "message": "Adicionar" },
+  "remove": { "message": "Mostrar \"$1\" em $2 de novo" }
 }
