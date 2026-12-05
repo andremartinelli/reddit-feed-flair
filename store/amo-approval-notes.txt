@@ -1,5 +1,7 @@
-No build step: the ZIP is the source as written (content.js, style.css, manifest.json, _locales, icons). Source: https://github.com/andremartinelli/reddit-feed-flair
+No build step: the ZIP is the source as written (content.js, filters.js, popup.html, popup.js, popup.css, style.css, manifest.json, _locales, icons). Source: https://github.com/andremartinelli/reddit-feed-flair
 
 How to test: open https://www.reddit.com/ (Home, r/popular or r/all). Posts whose flair Reddit hides on these feeds get a badge next to "r/subreddit • time". The content script only runs on www.reddit.com and only fetches www.reddit.com/comments/<id>.json (or the post page as a fallback). It caches the flair in storage.local for 24 hours. No remote code, no other hosts.
+
+Flair filter: click the toolbar icon, turn on "Edit filters", then click the ✕ next to a flair on Reddit; posts with that flair in that subreddit are hidden. The filters are kept in storage.local and can be removed in the same popup.
 
 No Reddit account is needed: open https://www.reddit.com/r/popular/ logged out and the flair badges show up next to "r/subreddit • time".

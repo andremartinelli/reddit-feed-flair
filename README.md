@@ -39,6 +39,16 @@ Firefox removes a temporary add-on when it closes, so load it again after a rest
 
 Don't keep the store version installed in the same browser: both copies would run, each post would be fetched twice, and the store copy may draw the badge before yours.
 
+## Hide flairs you don't want
+
+Hide the posts with a given flair in one subreddit. Hiding "Promotion" in r/A doesn't hide "Promotion" posts from r/B.
+
+1. Click the extension's icon in the toolbar and turn on **Edit filters**.
+2. On Reddit, a ✕ shows up next to each flair. Click it: the posts with that flair in that subreddit disappear, on every feed and on the subreddit's own page. A notice with **Undo** stays for 5 seconds.
+3. Turn **Edit filters** off to hide the ✕ again. The filters stay.
+
+The same popup lists the hidden flairs by subreddit: remove one with its ✕, or add one by typing the subreddit and the flair. Flairs and subreddits match regardless of upper or lower case. The filters are kept in the extension's local storage, in this browser only.
+
 ## How it works
 
 - On the main feed, Reddit puts an empty `<shreddit-post-flair>` in every post. The extension only treats a post as already showing its flair when that element has text or an emoji.
@@ -51,7 +61,7 @@ Don't keep the store version installed in the same browser: both copies would ru
 ## Privacy
 
 - No external server. The only requests go to www.reddit.com, with your own session, the same way the page itself does.
-- Permissions: run on www.reddit.com, and `storage` for the cache above.
+- Permissions: run on www.reddit.com, and `storage` for the cache above and the flair filters.
 
 Tested on 2026-11-23: the batch endpoints (`/api/info.json` and `/by_id/...json`) return 403 to the browser, so the extension fetches one post at a time.
 
@@ -63,7 +73,9 @@ The parts that depend on Reddit's HTML:
 
 - `shreddit-post` and the post's `id` and `permalink` attributes;
 - `[id*='credit-bar']`, the line where the badge goes;
-- `shreddit-post-flair`, the flair Reddit draws itself.
+- `shreddit-post-flair`, the flair Reddit draws itself;
+- the post's `subreddit-prefixed-name` attribute (or its `permalink`), for the flair filter;
+- `article`, the post's container, which the filter hides.
 
 Errors show up in the page console with the `[Feed Flair for Reddit]` prefix.
 

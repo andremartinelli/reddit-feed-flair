@@ -47,7 +47,7 @@ jobs:
 
       - name: Check syntax
         run: |
-          node --check content.js
+          for f in *.js; do node --check "$f"; done
           for f in manifest.json _locales/*/messages.json; do jq empty "$f"; done
 
       - name: Build ZIP

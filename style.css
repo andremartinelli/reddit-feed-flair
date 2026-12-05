@@ -53,3 +53,69 @@
   max-width: none !important;
   margin: 0 !important;
 }
+
+/* ---------- flair filter ---------- */
+
+.rff-hidden {
+  display: none !important;
+}
+
+/* The ✕ that hides a flair: only in edit mode (popup switch). */
+.rff-x {
+  display: none !important;
+}
+
+.rff-editing .rff-x {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 4px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #d93a00;
+  color: #fff;
+  font: 700 12px/1 sans-serif;
+  cursor: pointer;
+}
+
+.rff-editing .rff-x::before {
+  content: "\2715";
+}
+
+.rff-editing .rff-x:hover,
+.rff-editing .rff-x:focus-visible {
+  background: #a82d00;
+}
+
+#rff-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 90vw;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1a1a1b;
+  color: #fff;
+  font: 14px/1.4 sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#rff-toast button {
+  padding: 4px 10px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
